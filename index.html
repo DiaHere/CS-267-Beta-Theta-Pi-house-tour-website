@@ -55,6 +55,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
@@ -118,7 +119,7 @@ mark.ph{background:var(--honey-tint);color:var(--honey-ink);padding:0 4px;border
 /* landing overlays */
 .home-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:92px var(--pr) 14px var(--pl);pointer-events:none}
 @media(min-width:700px){.home-ui{padding:28px 28px 20px 28px;align-items:flex-start}.intro-card{width:min(560px,100%)}.roles-card{align-self:center}}
-@media(max-width:699px){.intro-card .lead{display:none!important}.home-ui{padding-top:18px}.home-stage{min-height:640px}}
+@media(max-width:699px){.intro-card .lead{font-size:.9375rem;line-height:1.4}.intro-card .small{font-size:.8125rem}.intro-card .sub{font-size:.9375rem}.home-ui{padding-top:16px}.home-stage{min-height:680px}}
 .home-ui > *{pointer-events:auto}
 .intro-card,.roles-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .intro-card{width:min(620px,100%);padding:18px 20px;display:grid;gap:10px}
@@ -378,8 +379,8 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
         <div class="intro-card">
           <h1 id="home-title" tabindex="-1">Come on in.</h1>
           <p class="sub">The Beta Theta Pi house, Gamma Zeta chapter, Whitman College.</p>
-          <p class="lead"><mark class="ph">[Chapter blurb goes here.]</mark> Follow the arrows from the front door.</p>
-          <p class="small">A class project for CS 267, Human-Computer Interaction. <mark class="ph">[Add team names.]</mark> <span id="meta-count"></span></p>
+          <p class="lead">Our brothers come from Mongolia, Pakistan, India, Bangladesh, Palestine, Syria, Botswana, the US, Nigeria, China, Somalia and more. Different places, one house, one community. Follow the arrows from the front door.</p>
+          <p class="small">A CS 267 Human-Computer Interaction project by Dia Dana and Arvin Shirchindorj. <span id="meta-count"></span></p>
         </div>
         <div class="roles-card">
           <fieldset class="roles-fs">
