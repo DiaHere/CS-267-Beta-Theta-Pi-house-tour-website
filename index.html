@@ -331,6 +331,12 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
 #stage .room{width:100%;flex-direction:row;min-height:42px;margin-bottom:4px}
 #stage .plan-card h3{margin:12px 0 6px}
 @media(max-width:750px){#stage .switch{top:60px;gap:2px}#stage .sw-item{width:74px}#stage .sw-lbl{font-size:12px;padding:3px}}
+
+.routes{position:absolute;bottom:76px;left:5px;right:5px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;pointer-events:none;z-index:4}
+.routes button{pointer-events:auto;display:flex;align-items:center;gap:4px;font-size:14px;font-family:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px 12px;min-height:44px;cursor:pointer;box-shadow:var(--shadow)}
+.routes button:hover,.routes button:focus-visible{outline:2px solid currentColor}
+.routes svg{width:17px;height:17px}
+@media(max-width:600px){.routes button{padding:6px;font-size:12px}#stage .spot .lbl{max-width:82px;font-size:12px}#stage .spot.d-upright.b .lbl{top:auto;bottom:28px}}
 </style>
 
 </head>
@@ -541,7 +547,7 @@ const STOPS = [
   {
     "id": "entry",
     "name": "Foyer",
-    "desc": "Choose the living room for the public spaces or the hallway for the residential floors.",
+    "desc": "Choose the living room for public spaces or Stair A for the residential floors.",
     "photos": [
       {
         "id": "foyer-entrance",
@@ -561,7 +567,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Porch",
-            "to": "tour-porch"
+            "to": "tour-porch",
+            "edge": true
           }
         ]
       },
@@ -579,11 +586,11 @@ const STOPS = [
           },
           {
             "k": "nav",
-            "x": 61,
-            "y": 54,
-            "dir": "upright",
-            "label": "Residential · Floor 1",
-            "to": "tour-hall"
+            "x": 60,
+            "y": 51,
+            "dir": "up",
+            "label": "Residential · Stair A",
+            "to": "tour-seconda"
           },
           {
             "k": "nav",
@@ -591,7 +598,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Porch",
-            "to": "tour-porch"
+            "to": "tour-porch",
+            "edge": true
           }
         ]
       }
@@ -628,7 +636,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Foyer",
-            "to": "tour-entry-2"
+            "to": "tour-entry-2",
+            "edge": true
           }
         ]
       },
@@ -646,19 +655,21 @@ const STOPS = [
           },
           {
             "k": "nav",
-            "x": 86,
-            "y": 66,
-            "dir": "right",
-            "label": "Dance floor",
-            "to": "tour-dance-2"
-          },
-          {
-            "k": "nav",
             "x": 14,
             "y": 68,
             "dir": "left",
             "label": "Library",
-            "to": "tour-library"
+            "to": "tour-library",
+            "edge": true
+          },
+          {
+            "k": "nav",
+            "x": 86,
+            "y": 66,
+            "dir": "right",
+            "label": "Dance floor",
+            "to": "tour-dance-2",
+            "edge": true
           }
         ]
       }
@@ -695,7 +706,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Living room",
-            "to": "tour-living-2"
+            "to": "tour-living-2",
+            "edge": true
           }
         ]
       },
@@ -725,7 +737,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Kai table",
-            "to": "tour-kai"
+            "to": "tour-kai",
+            "edge": true
           }
         ]
       }
@@ -743,16 +756,16 @@ const STOPS = [
           {
             "k": "nav",
             "x": 23,
-            "y": 48,
-            "dir": "left",
+            "y": 49,
+            "dir": "up",
             "label": "Kitchen",
             "to": "tour-kitchen"
           },
           {
             "k": "nav",
-            "x": 84,
-            "y": 48,
-            "dir": "right",
+            "x": 85,
+            "y": 46,
+            "dir": "upright",
             "label": "Library",
             "to": "tour-library"
           },
@@ -762,12 +775,13 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Dance floor",
-            "to": "tour-dance-2"
+            "to": "tour-dance-2",
+            "edge": true
           },
           {
             "k": "nav",
             "x": 70,
-            "y": 54,
+            "y": 56,
             "dir": "up",
             "label": "Pool room",
             "to": "tour-pool"
@@ -799,7 +813,8 @@ const STOPS = [
             "y": 50,
             "dir": "left",
             "label": "Smash Alcove",
-            "to": "tour-tv"
+            "to": "tour-tv",
+            "edge": true
           },
           {
             "k": "nav",
@@ -807,7 +822,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Living room",
-            "to": "tour-living-2"
+            "to": "tour-living-2",
+            "edge": true
           }
         ]
       },
@@ -819,25 +835,10 @@ const STOPS = [
             "k": "nav",
             "x": 15,
             "y": 51,
-            "dir": "left",
-            "label": "Fireplace",
-            "to": "tour-library"
-          },
-          {
-            "k": "nav",
-            "x": 85,
-            "y": 52,
-            "dir": "right",
-            "label": "Living room",
-            "to": "tour-living-2"
-          },
-          {
-            "k": "nav",
-            "x": 50,
-            "y": 82,
             "dir": "down",
-            "label": "Smash Alcove",
-            "to": "tour-tv"
+            "label": "Back to library",
+            "to": "tour-library",
+            "edge": true
           }
         ]
       }
@@ -875,7 +876,7 @@ const STOPS = [
   {
     "id": "kitchen",
     "name": "Kitchen",
-    "desc": "Look around the prep station to find the passage into the pool room.",
+    "desc": "Select the island to inspect the prep station. Return to the kitchen overview to choose another room.",
     "photos": [
       {
         "id": "kitchen-overview",
@@ -883,11 +884,20 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 48,
-            "y": 48,
+            "x": 47,
+            "y": 57,
             "dir": "up",
             "label": "Prep station",
             "to": "tour-kitchen-2"
+          },
+          {
+            "k": "nav",
+            "x": 14,
+            "y": 61,
+            "dir": "down",
+            "label": "Pool room",
+            "to": "tour-pool",
+            "edge": true
           },
           {
             "k": "nav",
@@ -895,23 +905,17 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Kai table",
-            "to": "tour-kai"
+            "to": "tour-kai",
+            "edge": true
           },
           {
             "k": "nav",
             "x": 85,
             "y": 63,
-            "dir": "right",
+            "dir": "down",
             "label": "Smash Alcove",
-            "to": "tour-tv"
-          },
-          {
-            "k": "nav",
-            "x": 14,
-            "y": 61,
-            "dir": "left",
-            "label": "Pool room",
-            "to": "tour-pool"
+            "to": "tour-tv",
+            "edge": true
           }
         ]
       },
@@ -921,35 +925,12 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 16,
-            "y": 56,
-            "dir": "up",
-            "label": "Pool room",
-            "to": "tour-pool"
-          },
-          {
-            "k": "nav",
             "x": 50,
             "y": 82,
             "dir": "down",
-            "label": "Island",
-            "to": "tour-kitchen"
-          },
-          {
-            "k": "nav",
-            "x": 85,
-            "y": 56,
-            "dir": "right",
-            "label": "Kai table",
-            "to": "tour-kai"
-          },
-          {
-            "k": "nav",
-            "x": 55,
-            "y": 36,
-            "dir": "upright",
-            "label": "Smash Alcove",
-            "to": "tour-tv"
+            "label": "Back to kitchen",
+            "to": "tour-kitchen",
+            "edge": true
           }
         ]
       }
@@ -966,8 +947,8 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 45,
-            "y": 80,
+            "x": 44,
+            "y": 74,
             "dir": "up",
             "label": "Table detail",
             "to": "tour-pool-3"
@@ -976,22 +957,24 @@ const STOPS = [
             "k": "nav",
             "x": 84,
             "y": 48,
-            "dir": "right",
+            "dir": "down",
             "label": "Turn around",
-            "to": "tour-pool-2"
+            "to": "tour-pool-2",
+            "edge": true
           },
           {
             "k": "nav",
             "x": 14,
             "y": 45,
-            "dir": "left",
+            "dir": "down",
             "label": "Kitchen",
-            "to": "tour-kitchen-2"
+            "to": "tour-kitchen",
+            "edge": true
           },
           {
             "k": "nav",
             "x": 43,
-            "y": 57,
+            "y": 56,
             "dir": "up",
             "label": "Smash Alcove",
             "to": "tour-tv"
@@ -1005,10 +988,10 @@ const STOPS = [
           {
             "k": "nav",
             "x": 28,
-            "y": 47,
+            "y": 50,
             "dir": "up",
             "label": "Kitchen",
-            "to": "tour-kitchen-2"
+            "to": "tour-kitchen"
           },
           {
             "k": "nav",
@@ -1022,9 +1005,10 @@ const STOPS = [
             "k": "nav",
             "x": 84,
             "y": 49,
-            "dir": "right",
+            "dir": "down",
             "label": "Turn around",
-            "to": "tour-pool"
+            "to": "tour-pool",
+            "edge": true
           },
           {
             "k": "nav",
@@ -1032,7 +1016,8 @@ const STOPS = [
             "y": 78,
             "dir": "down",
             "label": "Smash Alcove",
-            "to": "tour-tv"
+            "to": "tour-tv",
+            "edge": true
           }
         ]
       },
@@ -1045,24 +1030,9 @@ const STOPS = [
             "x": 50,
             "y": 80,
             "dir": "down",
-            "label": "Pool room",
-            "to": "tour-pool"
-          },
-          {
-            "k": "nav",
-            "x": 13,
-            "y": 47,
-            "dir": "left",
-            "label": "Kitchen",
-            "to": "tour-kitchen-2"
-          },
-          {
-            "k": "nav",
-            "x": 85,
-            "y": 46,
-            "dir": "right",
-            "label": "Smash Alcove",
-            "to": "tour-tv"
+            "label": "Back to pool room",
+            "to": "tour-pool",
+            "edge": true
           }
         ]
       }
@@ -1082,24 +1052,23 @@ const STOPS = [
             "x": 53,
             "y": 46,
             "dir": "up",
-            "label": "Stair B end",
-            "to": "tour-hall-2"
+            "label": "Stair B · Floor 2",
+            "to": "tour-secondb-2"
           },
           {
             "k": "nav",
-            "x": 16,
-            "y": 60,
+            "x": 24,
+            "y": 55,
             "dir": "left",
             "label": "Stair A",
             "to": "tour-firsta"
           },
           {
             "k": "nav",
-            "x": 50,
-            "y": 82,
+            "edge": true,
             "dir": "down",
-            "label": "Foyer",
-            "to": "tour-entry-2"
+            "label": "Short hall",
+            "to": "tour-hall-3"
           }
         ]
       },
@@ -1119,17 +1088,10 @@ const STOPS = [
             "k": "nav",
             "x": 50,
             "y": 82,
-            "dir": "up",
+            "dir": "down",
             "label": "Stair B · Floor 2",
-            "to": "tour-secondb-2"
-          },
-          {
-            "k": "nav",
-            "x": 14,
-            "y": 62,
-            "dir": "left",
-            "label": "Foyer",
-            "to": "tour-entry-2"
+            "to": "tour-secondb-2",
+            "edge": true
           }
         ]
       },
@@ -1151,15 +1113,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Toward B",
-            "to": "tour-hall"
-          },
-          {
-            "k": "nav",
-            "x": 15,
-            "y": 52,
-            "dir": "left",
-            "label": "Foyer",
-            "to": "tour-entry-2"
+            "to": "tour-hall",
+            "edge": true
           }
         ]
       }
@@ -1176,10 +1131,10 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 64,
-            "y": 50,
+            "x": 63,
+            "y": 55,
             "dir": "up",
-            "label": "Floor 2",
+            "label": "Toward foyer",
             "to": "tour-seconda"
           },
           {
@@ -1196,7 +1151,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Hallway",
-            "to": "tour-hall-3"
+            "to": "tour-hall-3",
+            "edge": true
           }
         ]
       }
@@ -1217,7 +1173,8 @@ const STOPS = [
             "y": 76,
             "dir": "up",
             "label": "Floor 1 · Stair A",
-            "to": "tour-firsta"
+            "to": "tour-firsta",
+            "edge": true
           }
         ]
       }
@@ -1247,6 +1204,14 @@ const STOPS = [
             "dir": "down",
             "label": "Floor 1",
             "to": "tour-firsta"
+          },
+          {
+            "k": "nav",
+            "x": 92,
+            "y": 62,
+            "dir": "right",
+            "label": "Foyer",
+            "to": "tour-entry-2"
           }
         ]
       },
@@ -1268,7 +1233,8 @@ const STOPS = [
             "y": 78,
             "dir": "down",
             "label": "Face stairs",
-            "to": "tour-seconda-3"
+            "to": "tour-seconda-3",
+            "edge": true
           }
         ]
       },
@@ -1286,19 +1252,20 @@ const STOPS = [
           },
           {
             "k": "nav",
-            "x": 40,
-            "y": 64,
+            "x": 43,
+            "y": 63,
             "dir": "down",
-            "label": "Floor 1",
-            "to": "tour-firsta"
+            "label": "Foyer approach",
+            "to": "tour-seconda"
           },
           {
             "k": "nav",
             "x": 78,
             "y": 81,
-            "dir": "right",
+            "dir": "down",
             "label": "Landing",
-            "to": "tour-seconda-2"
+            "to": "tour-seconda-2",
+            "edge": true
           }
         ]
       }
@@ -1335,7 +1302,8 @@ const STOPS = [
             "y": 81,
             "dir": "down",
             "label": "Short hall",
-            "to": "tour-second-2"
+            "to": "tour-second-2",
+            "edge": true
           }
         ]
       },
@@ -1357,7 +1325,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Toward B",
-            "to": "tour-second"
+            "to": "tour-second",
+            "edge": true
           }
         ]
       }
@@ -1386,7 +1355,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Hallway",
-            "to": "tour-second-2"
+            "to": "tour-second-2",
+            "edge": true
           }
         ]
       },
@@ -1416,7 +1386,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Hallway",
-            "to": "tour-second-2"
+            "to": "tour-second-2",
+            "edge": true
           }
         ]
       }
@@ -1482,7 +1453,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Short hall",
-            "to": "tour-third-2"
+            "to": "tour-third-2",
+            "edge": true
           }
         ]
       },
@@ -1504,7 +1476,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Toward B",
-            "to": "tour-third"
+            "to": "tour-third",
+            "edge": true
           }
         ]
       }
@@ -1533,7 +1506,8 @@ const STOPS = [
             "y": 82,
             "dir": "down",
             "label": "Hallway",
-            "to": "tour-third-2"
+            "to": "tour-third-2",
+            "edge": true
           }
         ]
       },
@@ -1658,7 +1632,9 @@ function spotHTML(s,i){
 function renderStage(){
   const s=STOPS[state.stop], p=s.photos[state.photo];
   let h='<div class="stage-photo" data-act="enlarge">'+photoHTML(p.id,p.label,{older:state.older})+'</div>';
-  h+=p.hot.map(spotHTML).join('');
+  h+=p.hot.map((a,i)=>a.edge?'':spotHTML(a,i)).join('');
+  const routes=p.hot.map((a,i)=>a.edge?'<button class="d-'+a.dir+'" data-act="spot" data-i="'+i+'">'+ic('up')+esc(a.label)+'</button>':'').join('');
+  if(routes) h+='<div class="routes" role="group" aria-label="Other directions">'+routes+'</div>';
   h+='<div class="tools">'+
      '<button class="tbtn" data-act="enlarge" aria-label="Enlarge photo">'+ic('expand')+'<span class="txt">Enlarge</span></button></div>';
   if(s.photos.length>1) h+='<div class="switch" role="group" aria-label="Photos in this stop">'+s.photos.map((q,i)=>
@@ -1785,14 +1761,11 @@ function placeSpots(){
  if(!w||!img.naturalWidth)return;
  const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
  const dw=scale*img.naturalWidth,dh=scale*img.naturalHeight;
- const used=[];
- for(const [i,b] of $$('.spot',stage).entries()){
- const pin=STOPS[state.stop].photos[state.photo].hot[i];
- const x=Math.max(54,Math.min(w-54,w/2+(pin.x-50)*dw/100));
- let y=Math.max(154,Math.min(h-125,h/2+(pin.y-50)*dh/100));
- const choices=[0,-94,94,-188,188,-282,282].map(d=>y+d);
- y=choices.find(v=>v>=147&&v<=h-115&&!used.some(([a,c])=>Math.abs(a-x)<110&&Math.abs(c-v)<90))||y;
- used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px';b.className='spot nav d-'+pin.dir+' b';
+ for(const b of $('.spot',stage)){
+ const pin=STOPS[state.stop].photos[state.photo].hot[+b.dataset.i];
+ const x=Math.max(46,Math.min(w-46,w/2+(pin.x-50)*dw/100));
+ const y=h/2+(pin.y-50)*dh/100;
+ b.style.left=x+'px';b.style.top=y+'px';b.className='spot nav d-'+pin.dir+' b';
  }
  };
  stage.style.setProperty('--photo','url("'+img.getAttribute('src')+'")');
