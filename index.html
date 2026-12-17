@@ -228,6 +228,40 @@ mark.ph{background:var(--honey-tint);color:var(--honey-ink);padding:0 4px;border
 .home-stage > .sign{left:58%;top:66%;z-index:3;font-size:1.5rem;min-height:52px;max-width:none;color:rgba(var(--ink-s),.95)}
 @media(max-width:699px){#stage .sign{font-size:.875rem;max-width:118px;gap:5px;padding:6px 5px}#stage .sign .ic{width:17px;height:17px}}
 
+/* house hunt: invisible buttons over real things in the photos */
+.hunt{position:absolute;transform:translate(-50%,-50%);z-index:2;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;display:grid;place-items:center;color:#F0B03A}
+.hunt:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #13213F}
+.hunt .ic{width:34px;height:34px;opacity:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+.hunt.found .ic{opacity:1}
+.hunt.just .ic{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}60%{transform:scale(1.5)}100%{transform:none}}
+.hunt-chip{position:absolute;left:var(--pl);top:12px;z-index:3}
+.hunt-toast{position:fixed;left:50%;top:calc(var(--head-h,120px) + 70px);transform:translate(-50%,-12px);z-index:40;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:#13213F;color:#fff;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.hunt-toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.hunt-toast strong{display:block;color:#F0B03A}
+@media(min-width:900px){.hunt-toast{left:12px;max-width:300px;transform:translateY(-12px)}.hunt-toast.on{transform:none}}
+.hunt-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hunt-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.hunt-list .ic{width:22px;height:22px;color:var(--line)}
+.hunt-list .got .ic{color:#B97A00}
+.hunt-list summary{cursor:pointer;color:var(--accent);min-height:28px}
+.mem{justify-self:start}
+.mem-form{display:grid;gap:12px}
+.mem-form label{display:grid;gap:6px;font-weight:600}
+.mem-form textarea,.mem-form input{font:400 1rem/1.5 var(--sans);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.mem-form textarea{min-height:120px;resize:vertical}
+.mem-form [aria-invalid=true]{border-color:#B3261E}
+.mem-err{color:#B3261E;font-weight:600}
+.mem-row{display:flex;flex-wrap:wrap;gap:10px}
+/* walking between rooms */
+#stage{background:#1C1A18}
+#stage .stage-photo{transition:transform .34s ease-in,opacity .34s ease-in}
+#stage.walking .stage-photo{transform:scale(1.7);opacity:.1}
+#stage.walking .sign,#stage.walking .routes,#stage.walking .hunt{opacity:0;transition:opacity .12s}
+#stage .stage-photo.arrive{animation:arrive .38s ease-out}
+@keyframes arrive{from{opacity:.1;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){#stage .stage-photo,#stage .stage-photo.arrive,.hunt.just .ic,.hunt-toast{transition:none;animation:none}}
+
 .note{position:absolute;left:var(--pl);right:var(--pr);top:64px;z-index:7;background:var(--surface);border-radius:16px;padding:14px 52px 14px 16px;box-shadow:var(--shadow);border:2px solid var(--line);display:grid;gap:4px}
 .note strong{font:600 1.1rem var(--serif)}
 .note p{font-size:1rem}
@@ -438,6 +472,29 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
     <div id="contact-body"></div>
   </div>
 </dialog>
+
+<dialog id="dlg-hunt" aria-labelledby="hunt-title">
+  <div class="dlg-in">
+    <div class="dlg-head"><h2 id="hunt-title">House hunt</h2><button class="x" data-act="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p>There are five things to spot in the photos. Tap one when you see it.</p>
+    <div id="hunt-body"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-mem" aria-labelledby="mem-title">
+  <div class="dlg-in">
+    <div class="dlg-head"><h2 id="mem-title">Share a memory</h2><button class="x" data-act="close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="mem-form">
+      <label><span id="mem-label">Your memory</span><textarea id="mem-text" maxlength="1200" aria-describedby="mem-err"></textarea></label>
+      <p class="mem-err" id="mem-err" role="alert" hidden>Write a line or two first.</p>
+      <label>Your name and class year<input id="mem-name" maxlength="80" autocomplete="name"></label>
+      <p class="hint" id="mem-hint"></p>
+      <div class="mem-row"><button class="btn primary" data-act="mem-send">Open the email</button><button class="btn" data-act="mem-copy">Copy it</button></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="hunt-toast" id="hunt-toast" role="status"></div>
 
 <dialog id="dlg-role" aria-labelledby="role-title">
   <div class="dlg-in">
@@ -1589,7 +1646,9 @@ function applyRoute(name){
     if(changed){ state.note=null; state.planOpen=false; }
   }
   if(changed) $$('dialog[open]').forEach(d=>d.close());
+  state.arrive=changed&&p.view==='tour';
   render();
+  state.arrive=false;
   if(changed){
     window.scrollTo(0,0);
     const h=p.view==='tour'?$('#stop-title'):p.view==='done'?$('#done-title'):$('#home-title');
@@ -1602,7 +1661,12 @@ function go(name,back=false){
   try{ if(location.hash!=='#'+name) location.hash=name; }catch(e){}
   applyRoute(name);
 }
-window.addEventListener('hashchange',()=>applyRoute(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{
+  const name=location.hash.slice(1);
+  if(name===state.lastRoute) return; /* go() already drew this one */
+  if(trail[trail.length-1]===name) trail.pop(); /* the browser's own Back button */
+  applyRoute(name);
+});
 
 /* ---------- render ---------- */
 function syncHead(){ const h=$('#head'); if(h) document.documentElement.style.setProperty('--head-h',h.offsetHeight+'px'); }
@@ -1627,7 +1691,7 @@ function render(){
 }
 
 function renderHome(){
-  $('#meta-count').textContent=total+' stops, about 5 minutes.';
+  $('#meta-count').textContent=total+' stops, about 5 minutes, with five things to find.';
   $('#hero').innerHTML=photoHTML('hero','Front of the Beta Theta Pi house at 925, with the walkway and front steps');
 }
 
@@ -1653,7 +1717,9 @@ function spotHTML(s,i){
 
 function renderStage(){
   const s=STOPS[state.stop], p=s.photos[state.photo];
-  let h='<div class="stage-photo" data-act="enlarge">'+photoHTML(p.id,p.label,{older:state.older})+'</div>';
+  let h='<div class="stage-photo'+(state.arrive?' arrive':'')+'" data-act="enlarge">'+photoHTML(p.id,p.label,{older:state.older})+'</div>';
+  h+=huntHTML(p.id);
+  h+='<button class="tbtn hunt-chip" data-act="open-hunt">'+ic('star')+'<span><span class="txt">House hunt </span><span class="n">'+found.size+' of '+HUNT.length+'</span></span></button>';
   h+=p.hot.map((a,i)=>a.edge?'':spotHTML(a,i)).join('');
   const routes=p.hot.map((a,i)=>a.edge?'<button class="sign" data-act="spot" data-i="'+i+'">'+ic(signIcon(a))+'<span>'+esc(a.label)+'</span></button>':'').join('');
   if(routes) h+='<div class="routes" role="group" aria-label="Other directions">'+routes+'</div>';
@@ -1667,12 +1733,13 @@ function renderStage(){
   }
   h+='<div class="desc-panel" id="desc-panel"'+(state.cardOpen?'':' hidden')+'><p class="desc">'+fmt(descFor(s))+'</p>'+
      (s.tradition?'<p class="trad"><strong>Tradition</strong>'+fmt(s.tradition.name)+'</p>':'')+
-     '<p class="ph-note">Tap a label to go there.</p></div>';
+     (state.role==='alum'?'<button class="btn sm mem" data-act="memory">'+ic('mail')+'Share a memory</button>':'<p class="ph-note">Tap a label to go there.</p>')+'</div>';
   h+='<div class="dock"><h1 class="title-h" id="stop-title" tabindex="-1"><button class="title-pill" data-act="card" aria-expanded="'+state.cardOpen+'" aria-controls="desc-panel"><span class="t">'+esc(s.name)+'</span><span class="chev">'+ic('chev-d')+'</span></button></h1>'+
      '<button class="plan-btn" data-act="open-map" aria-expanded="'+state.planOpen+'" aria-controls="plan-pop">'+ic('map')+'Tour map</button></div>';
   h+='<div class="plan-pop" id="plan-pop" role="region" aria-label="Tour map"'+(state.planOpen?'':' hidden')+'>'+planCard()+'</div>';
   const st=$('#stage'); st.innerHTML=h; st.dataset.plan=state.planOpen?'open':'closed';
   placeSpots();
+  p.hot.forEach(a=>{ if(a.to){ const q=parse(a.to); if(q.view==='tour') new Image().src=IMAGES[STOPS[q.stop].photos[q.photo].id]; } });
 }
 
 function planHTML(){
@@ -1682,6 +1749,67 @@ function planHTML(){
 function planCard(){
   return '<div class="plan-card"><div class="plan-head"><h2>Tour map</h2><span class="plan-count">'+state.visited.size+' of '+total+' visited</span><button class="x" data-act="open-map" aria-label="Close floor plan">'+ic('x')+'</button></div>'+
     '<p class="plan-help">Tap any room to go there. The star marks your location.</p>'+planHTML()+'</div>';
+}
+
+/* ---------- house hunt ----------
+   x, y, w and h are percentages of the photo, so a hidden spot stays on its object at any screen size. */
+const HUNT=[
+  {id:'glass',photo:'foyer-entrance',x:53,y:17,w:18,h:18,clue:'A dragon made of glass',hint:'Look up before you walk into the foyer.',name:'The stained glass dragon',text:'It sits over the front door with our letters and three stars.'},
+  {id:'flag',photo:'smash-alcove-tv',x:48,y:50,w:10,h:13,clue:'A red dragon with a TV under it',hint:'Try the Smash Alcove.',name:'The dragon on our flag',text:"Beta's flag has three white stars around a red dragon."},
+  {id:'game',photo:'library-window-nook',x:42,y:50,w:17,h:11,clue:'A game waiting for two players',hint:'It is in the second photo of the library.',name:'The board game',text:'It stays on the table by the window seat.'},
+  {id:'mixer',photo:'kitchen-prep-station',x:50,y:73,w:17,h:20,clue:'The biggest mixer in the house',hint:'It is in the second photo of the kitchen.',name:'The kitchen mixer',text:'This is what it takes to bake for a whole house.'},
+  {id:'letters',photo:'basement-overview',x:81,y:50,w:15,h:14,clue:'Our letters, painted big',hint:'Go all the way down.',name:'The basement wall',text:'Beta, Theta and Pi, painted across the back wall.'}
+];
+const found=new Set();
+function huntHTML(photoId){
+  return HUNT.filter(t=>t.photo===photoId).map(t=>'<button class="hunt'+(found.has(t.id)?' found':'')+'" data-act="hunt" data-id="'+t.id+'" aria-label="'+(found.has(t.id)?'Found: '+esc(t.name):'Something to find here')+'">'+ic('star')+'</button>').join('');
+}
+function huntList(){
+  return '<ul class="hunt-list">'+HUNT.map(t=>found.has(t.id)
+    ?'<li class="got">'+ic('star')+'<span><strong>'+esc(t.name)+'</strong><br>'+esc(t.text)+'</span></li>'
+    :'<li>'+ic('star')+'<span>'+esc(t.clue)+'<details><summary>Hint</summary>'+esc(t.hint)+'</details></span></li>').join('')+'</ul>';
+}
+let toastTimer;
+function findThing(id,btn){
+  const t=HUNT.find(x=>x.id===id), first=!found.has(id); found.add(id);
+  btn.classList.add('found'); btn.setAttribute('aria-label','Found: '+t.name);
+  if(first) btn.classList.add('just');
+  const c=$('.hunt-chip .n'); if(c) c.textContent=found.size+' of '+HUNT.length;
+  const box=$('#hunt-toast');
+  box.innerHTML='<strong>'+esc(t.name)+'</strong>'+esc(t.text)+' '+(found.size===HUNT.length?'You found all five!':'That\'s '+found.size+' of '+HUNT.length+'.');
+  box.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>box.classList.remove('on'),5000);
+}
+
+/* ---------- share a memory (alumni) ---------- */
+const MAIL=(CONTACT.find(c=>c.label==='Email')||{}).value;
+let memRoom='';
+function openMemory(room){
+  memRoom=room;
+  $('#mem-label').textContent=room?'What do you remember about this spot? ('+room+')':'What do you remember about the house?';
+  $('#mem-hint').textContent='This opens an email to our chapter president, '+CONTACT[0].value+'. Nothing is sent until you press send.';
+  $('#mem-err').hidden=true; $('#mem-text').removeAttribute('aria-invalid');
+  openDlg($('#dlg-mem')); $('#mem-text').focus();
+}
+function memoryText(){
+  const v=$('#mem-text').value.trim(), n=$('#mem-name').value.trim(), bad=!v;
+  $('#mem-err').hidden=!bad;
+  if(bad){ $('#mem-text').setAttribute('aria-invalid','true'); $('#mem-text').focus(); return null; }
+  $('#mem-text').removeAttribute('aria-invalid');
+  return {subject:'A memory from the Beta house'+(memRoom?': '+memRoom:''), body:v+(n?'\n\n'+n:'')};
+}
+
+/* ---------- walking between rooms ---------- */
+let walking=false;
+function walk(name,hot,back){
+  const stage=$('#stage'), ph=$('.stage-photo',stage), to=parse(name);
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(walking) return;
+  if(still||!ph||state.view!=='tour'||to.view!=='tour'||to.stop===state.stop){ go(name,back); return; }
+  const from=state.lastRoute, box=stage.getBoundingClientRect();
+  const sign=hot&&hot.x!=null?$$('.sign',stage).find(b=>STOPS[state.stop].photos[state.photo].hot[+b.dataset.i]===hot):null;
+  if(sign){ const q=sign.getBoundingClientRect(); ph.style.transformOrigin=(q.left+q.width/2-box.left)+'px '+(q.top+q.height/2-box.top)+'px'; }
+  walking=true; stage.classList.add('walking');
+  setTimeout(()=>{ walking=false; stage.classList.remove('walking'); if(state.lastRoute===from&&state.view==='tour') go(name,back); },340);
 }
 
 const trail=[];
@@ -1730,7 +1858,8 @@ function renderDone(){
   h+='<p>'+(all?'You saw all '+total+' stops.':'You saw '+seen+' of '+total+' stops.')+' Thanks for visiting.'+'</p>';
   if(!all) h+='<p>Still unseen:</p><div class="unseen">'+unseen.map(s=>'<button class="btn sm" data-act="plan" data-id="'+s.id+'">'+esc(s.name)+'</button>').join('')+'</div>';
   h+='</div><div class="done-grid">';
-  h+='<section class="recap"><h2>Keep looking around</h2><button class="btn" data-act="plan" data-id="entry">Back to the foyer</button></section>';
+  h+='<section class="recap"><h2>Keep looking around</h2><button class="btn" data-act="plan" data-id="entry">Back to the foyer</button>'+(state.role==='alum'?'<p>Have a story from the house?</p><button class="btn" data-act="memory">'+ic('mail')+'Share a memory</button>':'')+
+    '<h2>House hunt</h2><p>'+(found.size===HUNT.length?'You found all five. Nice eye.':'You found '+found.size+' of '+HUNT.length+'.')+'</p>'+huntList()+'</section>';
   h+='<section class="learn" aria-labelledby="learn-title"><h2 id="learn-title">Questions?</h2><p>Ask us anything the tour didn\'t cover.</p>'+contactHTML()+'</section>';
   h+='</div><div class="done-actions"><button class="btn" data-act="again">Walk through again</button><button class="btn" data-act="home">Back to the start page</button></div>';
   h+='</div></div>';
@@ -1783,11 +1912,17 @@ function placeSpots(){
  const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
  const dw=scale*img.naturalWidth,dh=scale*img.naturalHeight;
  /* Keep labels clear of an open description: beside it on wide screens, above it on phones. */
+ for(const b of $$('.hunt',stage)){
+  const t=HUNT.find(q=>q.id===b.dataset.id);
+  b.style.left=(w/2+(t.x-50)*dw/100)+'px'; b.style.top=(h/2+(t.y-50)*dh/100)+'px';
+  b.style.width=(t.w*dw/100)+'px'; b.style.height=(t.h*dh/100)+'px';
+ }
  const used=[], row=$('.routes',stage), panel=$('#desc-panel'), open=panel&&!panel.hidden;
  const pw=open?panel.offsetLeft+panel.offsetWidth:0, ph=open?panel.offsetHeight:0;
  const beside=open&&w-pw>=560, lift=open&&!beside?ph+6:0;
- if(row){ row.style.bottom=(76+lift)+'px'; row.style.left=(beside?pw+8:5)+'px'; row.style.right=beside?'170px':'5px'; }
+ if(row){ row.style.bottom=(76+lift)+'px'; row.style.left=(beside?pw+8:5)+'px'; row.style.right=beside?'170px':'5px'; row.style.justifyContent=!beside&&$('.hunt',stage)?'flex-start':''; }
  const below=76+lift+(row?row.offsetHeight+8:0);
+ for(const b of $$('.hunt',stage)) used.push({x:parseFloat(b.style.left),y:parseFloat(b.style.top),w:b.offsetWidth-8,h:b.offsetHeight-8});
  if(beside) used.push({x:pw/2,y:h-74-ph/2,w:pw,h:ph});
  for(const b of $$('.sign',stage).filter(b=>!b.closest('.routes'))){
  const pin=STOPS[state.stop].photos[state.photo].hot[+b.dataset.i];
@@ -1840,8 +1975,9 @@ function togglePlan(){
   if(state.planOpen){ const r=$('#plan-pop .room.cur'); if(r) r.focus({preventScroll:true}); } else if(b) b.focus({preventScroll:true});
 }
 function step(d){
+ if(walking) return;
  if(d<0) go(trail.pop()||'home',true);
- else go(nextRoute());
+ else { const n=nextRoute(); walk(n,STOPS[state.stop].photos[state.photo].hot.find(a=>a.to===n)); }
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');
@@ -1859,6 +1995,12 @@ document.addEventListener('click',e=>{
     case 'plan': { const d=t.closest('dialog'); if(d) d.close(); go('tour-'+t.dataset.id); break; }
     case 'card': { state.cardOpen=!state.cardOpen; $('#desc-panel').hidden=!state.cardOpen; t.setAttribute('aria-expanded',state.cardOpen); placeSpots(); break; }
     case 'open-contact': $('#contact-body').innerHTML=contactHTML(); openDlg($('#dlg-contact')); break;
+    case 'hunt': findThing(t.dataset.id,t); break;
+    case 'open-hunt': $('#hunt-body').innerHTML=huntList(); openDlg($('#dlg-hunt')); break;
+    case 'memory': openMemory(state.view==='tour'?STOPS[state.stop].name:''); break;
+    case 'mem-send': { const m=memoryText(); if(m) location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body); break; }
+    case 'mem-copy': { const m=memoryText(); if(!m) break; const say=x=>{ t.textContent=x; setTimeout(()=>{ t.textContent='Copy it'; },1800); };
+      try{ navigator.clipboard.writeText('To: '+MAIL+'\n'+m.subject+'\n\n'+m.body).then(()=>say('Copied'),()=>say('Could not copy')); }catch(err){ say('Could not copy'); } break; }
     case 'open-role': openDlg($('#dlg-role')); break;
     case 'open-map': togglePlan(); break;
     case 'close': { const d=t.closest('dialog'); if(d) d.close(); break; }
@@ -1871,7 +2013,7 @@ document.addEventListener('click',e=>{
     case 'spot': {
       const s=STOPS[state.stop].photos[state.photo].hot[+t.dataset.i];
       if(s.k==='comp') openComp(s.id);
-      else if(s.k==='nav') go(s.to);
+      else if(s.k==='nav') walk(s.to,s);
       else if(s.k==='finish') go('done');
       else { state.note=(state.note===+t.dataset.i)?null:+t.dataset.i; renderStage(); const b=$('.spot.info[data-i="'+t.dataset.i+'"]'); if(b) b.focus({preventScroll:true}); }
       break;
@@ -1885,10 +2027,11 @@ document.addEventListener('click',e=>{
     }
   }
 });
-['dlg-contact','dlg-role','dlg-lb'].forEach(id=>{
+['dlg-contact','dlg-role','dlg-lb','dlg-hunt','dlg-mem'].forEach(id=>{
   const d=document.getElementById(id);
   d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
 });
+document.addEventListener('input',e=>{ if(e.target.id==='mem-text'){ $('#mem-err').hidden=true; e.target.removeAttribute('aria-invalid'); } });
 document.addEventListener('change',e=>{
   if(e.target.name && e.target.name.indexOf('role-')===0){
     setRole(e.target.value);
