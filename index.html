@@ -373,6 +373,10 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
 .years{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.years [aria-pressed=false]{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 #comp-body .lb-cap{text-align:center;padding:10px}#comp-body a{color:inherit}
 #stage .sign.detail .ico{font:700 22px/1 sans-serif}
+#stage[data-hall="yes"] .stage-photo::before{display:none}
+#stage[data-hall="yes"] .stage-photo{background:#191917;animation:none;transition:none}
+#stage[data-hall="yes"] .switch{z-index:5}
+#stage[data-hall="yes"] .sw-item:first-child .sw-lbl{white-space:nowrap}
 </style>
 
 </head>
@@ -1135,7 +1139,7 @@ const STOPS = [
             "x": 53,
             "y": 46,
             "dir": "up",
-            "label": "Stair B up to floor 2",
+            "label": "Stair B · Floor 2",
             "to": "tour-secondb-2"
           },
           {
@@ -1172,9 +1176,16 @@ const STOPS = [
             "x": 50,
             "y": 82,
             "dir": "down",
-            "label": "Stair B up to floor 2",
+            "label": "Stair B · Floor 2",
             "to": "tour-secondb-2",
             "edge": true
+          },
+          {
+            "k": "nav",
+            "edge": true,
+            "label": "Toward B",
+            "dir": "down",
+            "to": "tour-hall"
           }
         ]
       },
@@ -1290,7 +1301,7 @@ const STOPS = [
             "x": 22,
             "y": 73,
             "dir": "down",
-            "label": "Down to floor 1",
+            "label": "Floor 1",
             "to": "tour-firsta"
           },
           {
@@ -1299,7 +1310,6 @@ const STOPS = [
             "y": 62,
             "dir": "right",
             "label": "Foyer",
-            "icon": "door",
             "to": "tour-entry-2"
           }
         ]
@@ -1336,7 +1346,7 @@ const STOPS = [
             "x": 64,
             "y": 50,
             "dir": "up",
-            "label": "Up to floor 3",
+            "label": "Floor 3",
             "to": "tour-thirda"
           },
           {
@@ -1344,8 +1354,7 @@ const STOPS = [
             "x": 43,
             "y": 63,
             "dir": "down",
-            "label": "Down toward foyer",
-            "icon": "stairs-down",
+            "label": "Foyer approach",
             "to": "tour-seconda"
           },
           {
@@ -1629,7 +1638,7 @@ const STOPS = [
 const SHORT={};
 const COMPOSITES={'chapter-2025':'Gamma Zeta · 2025–26','chapter-2024':'Gamma Zeta · 2024–25','pool-table-closeup':'Pool table'};
 for(const id of Object.keys(COMPOSITES)) IMAGES[id]='photos/'+id+'.webp';
-for(const stop of STOPS) for(const photo of stop.photos) IMAGES[photo.id]="photos/"+photo.id+".webp";
+for(const stop of STOPS) for(const photo of stop.photos) IMAGES[photo.id]="photos/"+photo.id+".webp"+(isHall(stop.id)||photo.id==="2f-stair-a-approach"?"?v=c8ae90a":"");
 /* ---------- helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -1738,6 +1747,7 @@ function spotHTML(s,i){
   return '<button class="spot info" style="'+pos+'" data-act="spot" data-i="'+i+'" aria-label="More about '+esc(s.title)+'" aria-expanded="'+(state.note===i)+'"><span class="ico">i</span></button>';
 }
 
+function isHall(id){return ['hall','second','third'].includes(id)}
 function renderStage(){
   const s=STOPS[state.stop], p=s.photos[state.photo];
   let h='<div class="stage-photo'+(state.arrive?' arrive':'')+'" data-act="enlarge">'+photoHTML(p.id,p.label,{older:state.older})+'</div>';
@@ -1760,7 +1770,7 @@ function renderStage(){
   h+='<div class="dock"><h1 class="title-h" id="stop-title" tabindex="-1"><button class="title-pill" data-act="card" aria-expanded="'+state.cardOpen+'" aria-controls="desc-panel"><span class="t">'+esc(s.name)+'</span><span class="chev">'+ic('chev-d')+'</span></button></h1>'+
      '<button class="plan-btn" data-act="open-map" aria-expanded="'+state.planOpen+'" aria-controls="plan-pop">'+ic('map')+'Tour map</button></div>';
   h+='<div class="plan-pop" id="plan-pop" role="region" aria-label="Tour map"'+(state.planOpen?'':' hidden')+'>'+planCard()+'</div>';
-  const st=$('#stage'); st.innerHTML=h; st.dataset.plan=state.planOpen?'open':'closed';
+  const st=$('#stage'); st.dataset.hall=isHall(s.id)?'yes':'no'; st.innerHTML=h; st.dataset.plan=state.planOpen?'open':'closed';
   placeSpots();
   p.hot.forEach(a=>{ if(a.to){ const q=parse(a.to); if(q.view==='tour') new Image().src=IMAGES[STOPS[q.stop].photos[q.photo].id]; } });
 }
@@ -1827,7 +1837,7 @@ function walk(name,hot,back){
   const stage=$('#stage'), ph=$('.stage-photo',stage), to=parse(name);
   const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(walking) return;
-  if(still||!ph||state.view!=='tour'||to.view!=='tour'||to.stop===state.stop){ go(name,back); return; }
+  if(isHall(STOPS[state.stop]?.id)||isHall(STOPS[to.stop]?.id)||still||!ph||state.view!=='tour'||to.view!=='tour'||to.stop===state.stop){ go(name,back); return; }
   const from=state.lastRoute, box=stage.getBoundingClientRect();
   const sign=hot&&hot.x!=null?$$('.sign',stage).find(b=>STOPS[state.stop].photos[state.photo].hot[+b.dataset.i]===hot):null;
   if(sign){ const q=sign.getBoundingClientRect(); ph.style.transformOrigin=(q.left+q.width/2-box.left)+'px '+(q.top+q.height/2-box.top)+'px'; }
@@ -2026,7 +2036,7 @@ document.addEventListener('click',e=>{
     case 'open-map': togglePlan(); break;
     case 'year': openComp(t.dataset.year);break;
     case 'close': { const d=t.closest('dialog'); if(d) d.close(); break; }
-    case 'switch': go('tour-'+STOPS[state.stop].id+'-'+(+t.dataset.i+1)); break;
+    case 'switch': go('tour-'+STOPS[state.stop].id+(+t.dataset.i?'-'+(+t.dataset.i+1):'')); break;
     case 'older': state.older=!state.older; renderStage(); { const b=$('[data-act=older]'); if(b) b.focus({preventScroll:true}); } break;
     case 'enlarge': openLb(state.photo); break;
     case 'note-close': state.note=null; renderStage(); break;
