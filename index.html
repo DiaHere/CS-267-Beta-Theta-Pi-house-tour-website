@@ -734,7 +734,7 @@ const STOPS = [
   {
     "id": "tv",
     "name": "Smash Alcove",
-    "desc": "The TV faces the red seats. The side doorways connect to the kitchen and library.",
+    "desc": "The doorway just right of the TV leads to the pool room. The far right doorway leads to the library.",
     "photos": [
       {
         "id": "smash-alcove-tv",
@@ -763,6 +763,14 @@ const STOPS = [
             "dir": "down",
             "label": "Dance floor",
             "to": "tour-dance-2"
+          },
+          {
+            "k": "nav",
+            "x": 70,
+            "y": 54,
+            "dir": "up",
+            "label": "Pool room",
+            "to": "tour-pool"
           }
         ]
       }
@@ -950,7 +958,7 @@ const STOPS = [
   {
     "id": "pool",
     "name": "Pool room",
-    "desc": "Look closer at the table or turn around to find the kitchen doorway.",
+    "desc": "Step into the Smash Alcove beside the flag, look closer at the table or turn around toward the kitchen.",
     "photos": [
       {
         "id": "pool-room-overview",
@@ -959,7 +967,7 @@ const STOPS = [
           {
             "k": "nav",
             "x": 45,
-            "y": 68,
+            "y": 80,
             "dir": "up",
             "label": "Table detail",
             "to": "tour-pool-3"
@@ -979,6 +987,14 @@ const STOPS = [
             "dir": "left",
             "label": "Kitchen",
             "to": "tour-kitchen-2"
+          },
+          {
+            "k": "nav",
+            "x": 43,
+            "y": 57,
+            "dir": "up",
+            "label": "Smash Alcove",
+            "to": "tour-tv"
           }
         ]
       },
@@ -1009,6 +1025,14 @@ const STOPS = [
             "dir": "right",
             "label": "Turn around",
             "to": "tour-pool"
+          },
+          {
+            "k": "nav",
+            "x": 17,
+            "y": 78,
+            "dir": "down",
+            "label": "Smash Alcove",
+            "to": "tour-tv"
           }
         ]
       },
@@ -1031,6 +1055,14 @@ const STOPS = [
             "dir": "left",
             "label": "Kitchen",
             "to": "tour-kitchen-2"
+          },
+          {
+            "k": "nav",
+            "x": 85,
+            "y": 46,
+            "dir": "right",
+            "label": "Smash Alcove",
+            "to": "tour-tv"
           }
         ]
       }
