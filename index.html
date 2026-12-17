@@ -370,6 +370,9 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
 
 .routes{position:absolute;bottom:76px;left:5px;right:5px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;pointer-events:none;z-index:4}
 .routes .sign{position:static;transform:none;pointer-events:auto}
+.years{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.years [aria-pressed=false]{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#comp-body .lb-cap{text-align:center;padding:10px}#comp-body a{color:inherit}
+#stage .sign.detail .ico{font:700 22px/1 sans-serif}
 </style>
 
 </head>
@@ -553,7 +556,11 @@ const STOPS = [
     "id": "porch",
     "name": "Front porch",
     "desc": "This house is older than our chapter. John Langdon built it in 1905 for his family, with lava rock hauled in from near Pendleton.",
-    "byRole": {"prospective": "Start with the couches outside. It's an easy place to meet a few of us before you even get through the door.", "parent": "This is the main entrance. The house was built in 1905 and has been home to Beta since 1927. There are couches out here too, around the corner from the door.", "alum": "Welcome home. John Langdon built this place in 1905, and it's been ours since 1927. The dragon is still waiting for you over the front door."},
+    "byRole": {
+      "prospective": "Start with the couches outside. It's an easy place to meet a few of us before you even get through the door.",
+      "parent": "This is the main entrance. The house was built in 1905 and has been home to Beta since 1927. There are couches out here too, around the corner from the door.",
+      "alum": "Welcome home. John Langdon built this place in 1905, and it's been ours since 1927. The dragon is still waiting for you over the front door."
+    },
     "photos": [
       {
         "id": "porch-3746",
@@ -562,17 +569,17 @@ const STOPS = [
           {
             "k": "nav",
             "x": 51,
-            "y": 50,
+            "y": 54,
             "dir": "up",
-            "label": "Entrance",
+            "label": "Front doors",
             "to": "tour-entry"
           },
           {
             "k": "nav",
-            "x": 84,
-            "y": 65,
+            "x": 94,
+            "y": 42,
             "dir": "right",
-            "label": "Seating",
+            "label": "Porch seating",
             "to": "tour-porch-2"
           }
         ]
@@ -583,19 +590,11 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 12,
-            "y": 56,
+            "x": 6,
+            "y": 48,
             "dir": "left",
             "label": "Front doors",
             "to": "tour-porch"
-          },
-          {
-            "k": "nav",
-            "x": 71,
-            "y": 46,
-            "dir": "up",
-            "label": "Entrance",
-            "to": "tour-entry"
           }
         ]
       }
@@ -605,7 +604,11 @@ const STOPS = [
     "id": "entry",
     "name": "Foyer",
     "desc": "Beta Theta Pi started a long way from here. On the night of August 8, 1839, eight students met in an upstairs room at Miami University in Ohio. The frames up high are composites, photos of the brothers who came later.",
-    "byRole": {"prospective": "Come on in. The faces on the wall are brothers from past years, and there's always room for another frame.", "parent": "Everyone comes in through here. The shared rooms are to the left, and Stair A goes to the floors where brothers live. The framed photos are brothers from past years.", "alum": "Look up when you come in. Your class might be in one of these frames. Beta goes back to one night in 1839, when eight students met in an upstairs room in Ohio, and you're part of what came after."},
+    "byRole": {
+      "prospective": "Come on in. The faces on the wall are brothers from past years, and there's always room for another frame.",
+      "parent": "Everyone comes in through here. The shared rooms are to the left, and Stair A goes to the floors where brothers live. The framed photos are brothers from past years.",
+      "alum": "Look up when you come in. Your class might be in one of these frames. Beta goes back to one night in 1839, when eight students met in an upstairs room in Ohio, and you're part of what came after."
+    },
     "photos": [
       {
         "id": "foyer-entrance",
@@ -659,6 +662,13 @@ const STOPS = [
             "label": "Porch",
             "to": "tour-porch",
             "edge": true
+          },
+          {
+            "k": "comp",
+            "x": 74,
+            "y": 29,
+            "label": "Composites",
+            "id": "chapter-2025"
           }
         ]
       }
@@ -668,7 +678,11 @@ const STOPS = [
     "id": "living",
     "name": "Living room",
     "desc": "Our chapter began at Whitman in 1910 as a local group called Delta Phi Delta. It joined Beta Theta Pi in 1916, and it had a different house on Isaacs before this one. Now this is where we relax between classes.",
-    "byRole": {"prospective": "Grab a couch. There's a piano by the dance floor if you play. If you don't, nobody's checking.", "parent": "This is the main shared room. Brothers spend time here between classes and on weekends, and it's a comfortable place to sit when you visit.", "alum": "Which couch was yours? There's a piano by the dance floor, and more composites on the wall if you want to look for an old roommate."},
+    "byRole": {
+      "prospective": "Grab a couch. There's a piano by the dance floor if you play. If you don't, nobody's checking.",
+      "parent": "This is the main shared room. Brothers spend time here between classes and on weekends, and it's a comfortable place to sit when you visit.",
+      "alum": "Which couch was yours? There's a piano by the dance floor, and more composites on the wall if you want to look for an old roommate."
+    },
     "photos": [
       {
         "id": "living-room-overview",
@@ -739,7 +753,11 @@ const STOPS = [
     "id": "dance",
     "name": "Dance floor",
     "desc": "In 1921 the Langdons sold the house to Whitman, and it became a women's dorm called Langdon House. The white columns were already here, from the family's time.",
-    "byRole": {"prospective": "It's called the dance floor for a reason. When nobody's dancing, it's the quickest way to get to the TV or the food.", "parent": "This open floor connects the shared rooms. From here you can see the dining table, the TV and the living room.", "alum": "The white columns were here before any of us, back when the Langdons lived in the house. What was playing the last time you were on this floor?"},
+    "byRole": {
+      "prospective": "It's called the dance floor for a reason. When nobody's dancing, it's the quickest way to get to the TV or the food.",
+      "parent": "This open floor connects the shared rooms. From here you can see the dining table, the TV and the living room.",
+      "alum": "The white columns were here before any of us, back when the Langdons lived in the house. What was playing the last time you were on this floor?"
+    },
     "photos": [
       {
         "id": "dance-floor-toward-kai",
@@ -809,7 +827,11 @@ const STOPS = [
     "id": "tv",
     "name": "Smash Alcove",
     "desc": "The mural is our flag, with blue and white stripes, three stars and a red dragon. We watch games and shows under it.",
-    "byRole": {"prospective": "This is where we watch games and shows. You get a red couch, a big flag on the wall, and a kitchen one door away.", "parent": "Brothers watch games and shows together here. The flag on the wall is Beta's, and the doorways go to the kitchen, the pool room and the library.", "alum": "The flag is on the wall, with the red dragon and three stars. Who always had the remote when you lived here?"},
+    "byRole": {
+      "prospective": "This is where we watch games and shows. You get a red couch, a big flag on the wall, and a kitchen one door away.",
+      "parent": "Brothers watch games and shows together here. The flag on the wall is Beta's, and the doorways go to the kitchen, the pool room and the library.",
+      "alum": "The flag is on the wall, with the red dragon and three stars. Who always had the remote when you lived here?"
+    },
     "photos": [
       {
         "id": "smash-alcove-tv",
@@ -856,7 +878,11 @@ const STOPS = [
     "id": "library",
     "name": "Library",
     "desc": "John Langdon designed this fireplace himself, using the same kind of lava rock as the outside of the house. Now it's our quiet room, with a wall of books and a window seat.",
-    "byRole": {"prospective": "Yes, we study too. When you need a break, there's a board game on the table by the window seat.", "parent": "This is the quiet room on the main floor. There's a wall of books, a fireplace and a window seat, so brothers have somewhere to read or study outside their rooms.", "alum": "John Langdon designed this fireplace, and it's been here for every Beta who lived in the house. How many finals did it get you through?"},
+    "byRole": {
+      "prospective": "Yes, we study too. When you need a break, there's a board game on the table by the window seat.",
+      "parent": "This is the quiet room on the main floor. There's a wall of books, a fireplace and a window seat, so brothers have somewhere to read or study outside their rooms.",
+      "alum": "John Langdon designed this fireplace, and it's been here for every Beta who lived in the house. How many finals did it get you through?"
+    },
     "photos": [
       {
         "id": "library-fireplace",
@@ -911,7 +937,11 @@ const STOPS = [
     "id": "kai",
     "name": "Kai table",
     "desc": "This was the Langdons' dining room. The oval shape, the dark paneling and the beams on the ceiling go back to their house. Brothers still eat here together, and guests are welcome to pull up a chair.",
-    "byRole": {"prospective": "You won't have to eat alone here. The table is long, and guests can pull up a chair, so come hungry.", "parent": "Brothers eat together at this table, and guests are welcome to join. If you visit, this is a good place to sit down and ask us questions.", "alum": "Pull up a chair. Brothers still eat together in this room, under the same dark beams. Who used to sit next to you?"},
+    "byRole": {
+      "prospective": "You won't have to eat alone here. The table is long, and guests can pull up a chair, so come hungry.",
+      "parent": "Brothers eat together at this table, and guests are welcome to join. If you visit, this is a good place to sit down and ask us questions.",
+      "alum": "Pull up a chair. Brothers still eat together in this room, under the same dark beams. Who used to sit next to you?"
+    },
     "photos": [
       {
         "id": "kai-table-overview",
@@ -941,7 +971,11 @@ const STOPS = [
     "id": "kitchen",
     "name": "Kitchen",
     "desc": "The house sat empty for about a year before Beta bought it in September 1927 for $20,000. Meals for the house come out of this kitchen now. Tap Prep station to see the big mixer.",
-    "byRole": {"prospective": "If you like to cook, you'll like this room. Tap Prep station to see the giant mixer and the wall of knives and tools.", "parent": "Meals for the house are made here. It's a big shared kitchen with a full range, a prep table and a standing mixer. Tap Prep station for a closer look.", "alum": "Beta paid $20,000 for this house in September 1927. A lot of meals have come out of it since. What did you always go back for?"},
+    "byRole": {
+      "prospective": "If you like to cook, you'll like this room. Tap Prep station to see the giant mixer and the wall of knives and tools.",
+      "parent": "Meals for the house are made here. It's a big shared kitchen with a full range, a prep table and a standing mixer. Tap Prep station for a closer look.",
+      "alum": "Beta paid $20,000 for this house in September 1927. A lot of meals have come out of it since. What did you always go back for?"
+    },
     "photos": [
       {
         "id": "kitchen-overview",
@@ -949,38 +983,27 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 47,
-            "y": 57,
+            "x": 90,
+            "y": 64,
+            "dir": "up",
+            "label": "Kai table",
+            "to": "tour-kai"
+          },
+          {
+            "k": "nav",
+            "x": 68,
+            "y": 41,
+            "dir": "upright",
+            "label": "Smash Alcove",
+            "to": "tour-tv"
+          },
+          {
+            "k": "nav",
+            "x": 46,
+            "y": 61,
             "dir": "up",
             "label": "Prep station",
             "to": "tour-kitchen-2"
-          },
-          {
-            "k": "nav",
-            "x": 14,
-            "y": 61,
-            "dir": "down",
-            "label": "Pool room",
-            "to": "tour-pool",
-            "edge": true
-          },
-          {
-            "k": "nav",
-            "x": 50,
-            "y": 82,
-            "dir": "down",
-            "label": "Kai table",
-            "to": "tour-kai",
-            "edge": true
-          },
-          {
-            "k": "nav",
-            "x": 85,
-            "y": 63,
-            "dir": "down",
-            "label": "Smash Alcove",
-            "to": "tour-tv",
-            "edge": true
           }
         ]
       },
@@ -990,12 +1013,19 @@ const STOPS = [
         "hot": [
           {
             "k": "nav",
-            "x": 50,
-            "y": 82,
+            "x": 15,
+            "y": 58,
+            "dir": "up",
+            "label": "Pool room",
+            "to": "tour-pool"
+          },
+          {
+            "k": "nav",
+            "x": 68,
+            "y": 66,
             "dir": "down",
-            "label": "Back to kitchen",
-            "to": "tour-kitchen",
-            "edge": true
+            "label": "Kitchen island",
+            "to": "tour-kitchen"
           }
         ]
       }
@@ -1005,19 +1035,22 @@ const STOPS = [
     "id": "pool",
     "name": "Pool room",
     "desc": "You're standing in the old front hall. The Langdons had a big oak staircase here that led to the upper floors. It's gone now, and we have a pool table.",
-    "byRole": {"prospective": "Grab a cue. There's a couch for whoever has the next game, so you can get to know people while you wait.", "parent": "This is a shared game room. There are chairs and a couch around the pool table, so people can sit and talk while others play.", "alum": "Long before the pool table, this was the Langdons' front hall, with a big oak staircase. If you have a story from this room, send it to us."},
+    "byRole": {
+      "prospective": "Grab a cue. There's a couch for whoever has the next game, so you can get to know people while you wait.",
+      "parent": "This is a shared game room. There are chairs and a couch around the pool table, so people can sit and talk while others play.",
+      "alum": "Long before the pool table, this was the Langdons' front hall, with a big oak staircase. If you have a story from this room, send it to us."
+    },
     "photos": [
       {
         "id": "pool-room-overview",
         "label": "Table",
         "hot": [
           {
-            "k": "nav",
-            "x": 44,
-            "y": 77,
-            "dir": "up",
-            "label": "Table detail",
-            "to": "tour-pool-3"
+            "k": "comp",
+            "x": 43,
+            "y": 76,
+            "label": "Pool table",
+            "id": "pool-table-closeup"
           },
           {
             "k": "nav",
@@ -1033,8 +1066,8 @@ const STOPS = [
             "x": 14,
             "y": 45,
             "dir": "down",
-            "label": "Kitchen",
-            "to": "tour-kitchen",
+            "label": "Kitchen prep",
+            "to": "tour-kitchen-2",
             "edge": true
           },
           {
@@ -1056,16 +1089,15 @@ const STOPS = [
             "x": 28,
             "y": 50,
             "dir": "up",
-            "label": "Kitchen",
-            "to": "tour-kitchen"
+            "label": "Kitchen prep",
+            "to": "tour-kitchen-2"
           },
           {
-            "k": "nav",
-            "x": 55,
-            "y": 70,
-            "dir": "up",
-            "label": "Table detail",
-            "to": "tour-pool-3"
+            "k": "comp",
+            "x": 53,
+            "y": 69,
+            "label": "Pool table",
+            "id": "pool-table-closeup"
           },
           {
             "k": "nav",
@@ -1083,21 +1115,6 @@ const STOPS = [
             "dir": "down",
             "label": "Smash Alcove",
             "to": "tour-tv",
-            "edge": true
-          }
-        ]
-      },
-      {
-        "id": "pool-table-closeup",
-        "label": "Close-up",
-        "hot": [
-          {
-            "k": "nav",
-            "x": 50,
-            "y": 80,
-            "dir": "down",
-            "label": "Back to pool room",
-            "to": "tour-pool",
             "edge": true
           }
         ]
@@ -1228,7 +1245,11 @@ const STOPS = [
     "id": "basement",
     "name": "Basement",
     "desc": "The old upper floors came off in 1957, and the wing we live in now was added. Down here we have ping-pong and foosball, and our letters are painted on the back wall.",
-    "byRole": {"prospective": "Ping-pong, foosball and our letters painted across the back wall. Challenge someone to a game and you'll know their name by the end of it.", "parent": "This is another shared space, with ping-pong and foosball. Some brothers keep their bikes down here too.", "alum": "The old upper floors came off in 1957. If you remember the house before that, we'd love to hear from you. Our letters are painted on the back wall down here."},
+    "byRole": {
+      "prospective": "Ping-pong, foosball and our letters painted across the back wall. Challenge someone to a game and you'll know their name by the end of it.",
+      "parent": "This is another shared space, with ping-pong and foosball. Some brothers keep their bikes down here too.",
+      "alum": "The old upper floors came off in 1957. If you remember the house before that, we'd love to hear from you. Our letters are painted on the back wall down here."
+    },
     "photos": [
       {
         "id": "basement-overview",
@@ -1606,6 +1627,8 @@ const STOPS = [
   }
 ];
 const SHORT={};
+const COMPOSITES={'chapter-2025':'Gamma Zeta · 2025–26','chapter-2024':'Gamma Zeta · 2024–25','pool-table-closeup':'Pool table'};
+for(const id of Object.keys(COMPOSITES)) IMAGES[id]='photos/'+id+'.webp';
 for(const stop of STOPS) for(const photo of stop.photos) IMAGES[photo.id]="photos/"+photo.id+".webp";
 /* ---------- helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s);
@@ -1709,7 +1732,7 @@ function spotHTML(s,i){
   const flip=' '+(s.x<38?'r':s.x>62?'l':'b');
   const pos='left:'+s.x+'%;top:'+s.y+'%;--x:'+s.x;
   const pin=(s.ix!=null)?' data-ix="'+s.ix+'" data-iy="'+s.iy+'"':'';
-  if(s.k==='comp'){ const c=COMPOSITES[s.id]||{title:'Chapter composite'}; return '<button class="spot nav comp'+flip+'" style="'+pos+'"'+pin+' data-act="spot" data-i="'+i+'" aria-label="View composite: '+esc(c.title.replace(/\[\[|\]\]/g,''))+'"><span class="ico">'+ic('expand')+'</span><span class="lbl">View composite</span></button>'; }
+  if(s.k==='comp')return '<button class="sign detail" style="'+pos+'" data-act="spot" data-i="'+i+'" aria-haspopup="dialog" aria-label="View '+esc(s.label)+'"><span class="ico">ⓘ</span><span class="lbl">'+esc(s.label)+'</span></button>';
   if(s.k==='nav') return '<button class="sign" style="left:'+s.x+'%;top:'+s.y+'%" data-act="spot" data-i="'+i+'">'+ic(signIcon(s))+'<span>'+esc(s.label)+'</span></button>';
   if(s.k==='finish') return '<button class="spot finish'+flip+'" style="'+pos+'" data-act="spot" data-i="'+i+'" aria-label="'+esc(s.label)+'"><span class="ico">'+ic('flag')+'</span><span class="lbl">'+esc(s.label)+'</span></button>';
   return '<button class="spot info" style="'+pos+'" data-act="spot" data-i="'+i+'" aria-label="More about '+esc(s.title)+'" aria-expanded="'+(state.note===i)+'"><span class="ico">i</span></button>';
@@ -1821,7 +1844,7 @@ function nextRoute(){
    seen.add(key);
    if(!state.visited.has(STOPS[i].id))return first;
    for(const link of STOPS[i].photos[j].hot){
-     const p=parse(link.to);
+     if(!link.to)continue; const p=parse(link.to);
      queue.push([p.stop,p.photo,first||link.to]);
    }
  }
@@ -1893,13 +1916,11 @@ function renderLb(){
 }
 function openLb(i){ state.lb=i; renderLb(); openDlg($('#dlg-lb')); }
 function openComp(id){
-  const c=COMPOSITES[id]||{title:'Chapter composite',note:''};
-  const plain=c.title.replace(/\[\[|\]\]/g,'');
-  $('#comp-body').innerHTML=
-    '<div class="dlg-head"><h2 id="comp-title">'+fmt(c.title)+'</h2><button class="x" data-act="close" aria-label="Close composite viewer">'+ic('x')+'</button></div>'+
-    '<div class="lb-photo comp">'+photoHTML(id,plain)+'</div>'+
-    '<div class="lb-cap">'+(c.note?fmt(c.note):'')+'</div>';
-  openDlg($('#dlg-comp'));
+ const dlg=$('#dlg-comp'),title=COMPOSITES[id],chapter=id.startsWith('chapter');
+ const tabs=chapter?'<div class="years">'+['chapter-2025','chapter-2024'].map(key=>'<button class="btn sm" data-act="year" data-year="'+key+'" aria-pressed="'+(key===id)+'">'+COMPOSITES[key].split(' · ')[1]+'</button>').join('')+'</div>':'';
+ $('#comp-body').innerHTML='<div class="dlg-head"><h2 id="comp-title">'+esc(title)+'</h2><button class="x" data-act="close" aria-label="Close photo">'+ic('x')+'</button></div>'+tabs+'<div class="lb-photo comp">'+photoHTML(id,title)+'</div><div class="lb-cap"><a href="'+IMAGES[id]+'" target="_blank" rel="noopener">Open full size ↗</a></div>';
+ if(!dlg.open)openDlg(dlg);
+ else $('#comp-body [aria-pressed="true"]').focus();
 }
 /* Pin hotspots that carry data-ix and data-iy to a point on the photo itself.
    The photo is drawn with object-fit: contain, so work out where it lands in the stage. */
@@ -2003,6 +2024,7 @@ document.addEventListener('click',e=>{
       try{ navigator.clipboard.writeText('To: '+MAIL+'\n'+m.subject+'\n\n'+m.body).then(()=>say('Copied'),()=>say('Could not copy')); }catch(err){ say('Could not copy'); } break; }
     case 'open-role': openDlg($('#dlg-role')); break;
     case 'open-map': togglePlan(); break;
+    case 'year': openComp(t.dataset.year);break;
     case 'close': { const d=t.closest('dialog'); if(d) d.close(); break; }
     case 'switch': go('tour-'+STOPS[state.stop].id+'-'+(+t.dataset.i+1)); break;
     case 'older': state.older=!state.older; renderStage(); { const b=$('[data-act=older]'); if(b) b.focus({preventScroll:true}); } break;
@@ -2027,7 +2049,7 @@ document.addEventListener('click',e=>{
     }
   }
 });
-['dlg-contact','dlg-role','dlg-lb','dlg-hunt','dlg-mem'].forEach(id=>{
+['dlg-contact','dlg-role','dlg-lb','dlg-comp','dlg-hunt','dlg-mem'].forEach(id=>{
   const d=document.getElementById(id);
   d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
 });
