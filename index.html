@@ -1156,12 +1156,19 @@ const STOPS = [
             "dir": "down",
             "label": "Short hall",
             "to": "tour-hall-3"
+          },
+          {
+            "k": "nav",
+            "edge": true,
+            "dir": "down",
+            "label": "From B toward A",
+            "to": "tour-hall-2"
           }
         ]
       },
       {
         "id": "1f-hall-from-b",
-        "label": "From B",
+        "label": "From B to A",
         "hot": [
           {
             "k": "nav",
@@ -1191,7 +1198,7 @@ const STOPS = [
       },
       {
         "id": "1f-stair-a-door",
-        "label": "Toward A",
+        "label": "Stair A door",
         "hot": [
           {
             "k": "nav",
@@ -1400,7 +1407,7 @@ const STOPS = [
             "x": 66,
             "y": 81,
             "dir": "down",
-            "label": "Short hall",
+            "label": "Toward A",
             "to": "tour-second-2",
             "edge": true
           }
@@ -1408,7 +1415,7 @@ const STOPS = [
       },
       {
         "id": "2f-hall-short-side",
-        "label": "Short hall",
+        "label": "Toward A",
         "hot": [
           {
             "k": "nav",
@@ -1453,7 +1460,7 @@ const STOPS = [
             "x": 50,
             "y": 82,
             "dir": "down",
-            "label": "Hallway",
+            "label": "Toward Stair A",
             "to": "tour-second-2",
             "edge": true
           }
@@ -1484,7 +1491,7 @@ const STOPS = [
             "x": 34,
             "y": 82,
             "dir": "down",
-            "label": "Hallway",
+            "label": "Toward Stair A",
             "to": "tour-second-2",
             "edge": true
           }
@@ -1551,7 +1558,7 @@ const STOPS = [
             "x": 62,
             "y": 82,
             "dir": "down",
-            "label": "Short hall",
+            "label": "Toward A",
             "to": "tour-third-2",
             "edge": true
           }
@@ -1559,7 +1566,7 @@ const STOPS = [
       },
       {
         "id": "3f-hall-short-side",
-        "label": "Short hall",
+        "label": "Toward A",
         "hot": [
           {
             "k": "nav",
@@ -1596,30 +1603,28 @@ const STOPS = [
             "x": 44,
             "y": 55,
             "dir": "up",
-            "label": "Landing",
+            "label": "Stair B landing",
             "to": "tour-thirdb-2"
           },
           {
             "k": "nav",
-            "x": 50,
-            "y": 82,
+            "edge": true,
             "dir": "down",
-            "label": "Hallway",
-            "to": "tour-third-2",
-            "edge": true
+            "label": "Toward Stair A",
+            "to": "tour-third-2"
           }
         ]
       },
       {
         "id": "3f-stair-b-landing",
-        "label": "Landing",
+        "label": "From B to A",
         "hot": [
           {
             "k": "nav",
             "x": 19,
             "y": 49,
             "dir": "left",
-            "label": "Hallway",
+            "label": "Toward Stair A",
             "to": "tour-third-2"
           },
           {
