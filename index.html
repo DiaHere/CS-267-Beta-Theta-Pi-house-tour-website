@@ -219,13 +219,14 @@ mark.ph{background:var(--honey-tint);color:var(--honey-ink);padding:0 4px;border
 .spot:focus-visible .ico{outline:3px solid var(--honey);outline-offset:4px}
 .d-right svg{rotate:90deg}.d-left svg{rotate:-90deg}.d-down svg{rotate:180deg}.d-upleft svg{rotate:-45deg}.d-upright svg{rotate:45deg}
 
-/* room signs: walnut and brass, like the woodwork in the photos */
-.sign{position:absolute;transform:translate(-50%,-50%);z-index:4;display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:170px;min-height:44px;padding:7px 14px 7px 11px;border:1.5px solid #D2A95C;border-radius:5px;background:linear-gradient(180deg,#4A2D1C,#2C1910);color:#FBEBCB;font:600 .9375rem/1.15 var(--serif);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 2px #2C1910,inset 0 0 0 3px rgba(210,169,92,.45),0 3px 10px rgba(0,0,0,.5)}
-.sign .ic{width:20px;height:20px;stroke-width:1.8;color:#E9BF6C}
-.sign:hover{background:linear-gradient(180deg,#63402A,#3B2316);border-color:#F3CF86}
-.sign:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #13213F}
-.home-stage > .sign{left:58%;top:66%;z-index:3;font-size:1.125rem;min-height:52px;padding:9px 20px 9px 16px}
-@media(max-width:699px){#stage .sign{font-size:.8125rem;max-width:112px;gap:6px;padding:6px 9px 6px 8px}#stage .sign .ic{width:17px;height:17px}}
+/* room labels: dim lettering straight on the photo. .on-light is set where the photo behind is pale */
+.sign{--ink-s:255,250,240;--halo:0,0,0;position:absolute;transform:translate(-50%,-50%);z-index:4;display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:170px;min-height:44px;padding:7px 8px;border:0;border-radius:6px;background:none;color:rgba(var(--ink-s),.86);font:600 1.0625rem/1.15 var(--serif);text-align:left;cursor:pointer;text-shadow:0 1px 2px rgba(var(--halo),.85),0 0 6px rgba(var(--halo),.75),0 0 16px rgba(var(--halo),.7);transition:color .15s}
+.sign.on-light{--ink-s:20,16,12;--halo:255,255,255}
+.sign .ic{width:20px;height:20px;stroke-width:1.8;filter:drop-shadow(0 0 2px rgba(var(--halo),.85)) drop-shadow(0 0 6px rgba(var(--halo),.6))}
+.sign:hover,.sign:focus-visible{color:rgb(var(--ink-s));text-decoration:underline;text-underline-offset:4px}
+.sign:focus-visible{outline:2px solid rgb(var(--ink-s));outline-offset:1px}
+.home-stage > .sign{left:58%;top:66%;z-index:3;font-size:1.5rem;min-height:52px;max-width:none;color:rgba(var(--ink-s),.95)}
+@media(max-width:699px){#stage .sign{font-size:.875rem;max-width:118px;gap:5px;padding:6px 5px}#stage .sign .ic{width:17px;height:17px}}
 
 .note{position:absolute;left:var(--pl);right:var(--pr);top:64px;z-index:7;background:var(--surface);border-radius:16px;padding:14px 52px 14px 16px;box-shadow:var(--shadow);border:2px solid var(--line);display:grid;gap:4px}
 .note strong{font:600 1.1rem var(--serif)}
@@ -403,7 +404,7 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
         <div class="intro-card">
           <h1 id="home-title" tabindex="-1">Come on in.</h1>
           <p class="sub">The Beta Theta Pi house, Gamma Zeta chapter, Whitman College.</p>
-          <p class="lead">Our brothers come from Mongolia, Pakistan, India, Bangladesh, Palestine, Syria, Botswana, the US, Nigeria, China, Somalia and other countries. Start at the front door and follow the signs.</p>
+          <p class="lead">Our brothers come from Mongolia, Pakistan, India, Bangladesh, Palestine, Syria, Botswana, the US, Nigeria, China, Somalia and other countries. Start at the front door and follow the labels.</p>
           <p class="small">A CS 267 Human-Computer Interaction project by Dia Dana and Arvin Shirchindorj. <span id="meta-count"></span></p>
         </div>
         <div class="roles-card">
@@ -1660,7 +1661,7 @@ function renderStage(){
   }
   h+='<div class="desc-panel" id="desc-panel"'+(state.cardOpen?'':' hidden')+'><p class="desc">'+fmt(descFor(s))+'</p>'+
      (s.tradition?'<p class="trad"><strong>Tradition</strong>'+fmt(s.tradition.name)+'</p>':'')+
-     '<p class="ph-note">Tap a sign to go there.</p></div>';
+     '<p class="ph-note">Tap a label to go there.</p></div>';
   h+='<div class="dock"><h1 class="title-h" id="stop-title" tabindex="-1"><button class="title-pill" data-act="card" aria-expanded="'+state.cardOpen+'" aria-controls="desc-panel"><span class="t">'+esc(s.name)+'</span><span class="chev">'+ic('chev-d')+'</span></button></h1>'+
      '<button class="plan-btn" data-act="open-map" aria-expanded="'+state.planOpen+'" aria-controls="plan-pop">'+ic('map')+'Tour map</button></div>';
   h+='<div class="plan-pop" id="plan-pop" role="region" aria-label="Tour map"'+(state.planOpen?'':' hidden')+'>'+planCard()+'</div>';
@@ -1787,9 +1788,31 @@ function placeSpots(){
  for(let d=0;d<h;d+=6){ if(clear(y0+d)){y=y0+d;break} if(clear(y0-d)){y=y0-d;break} }
  used.push({x,y,w:bw,h:bh});b.style.left=x+'px';b.style.top=y+'px';
  }
+ toneSigns(stage,img,(w-dw)/2,(h-dh)/2,dw,dh);
  };
  stage.style.setProperty('--photo','url("'+img.getAttribute('src')+'")');
  if(img.complete)layout();else img.onload=()=>{if(img.isConnected)layout()};
+}
+/* Use dark lettering where the photo behind a label is pale, light lettering everywhere else. */
+function toneSigns(stage,img,left,top,dw,dh){
+ const c=document.createElement('canvas');c.width=160;c.height=120;
+ const g=c.getContext('2d',{willReadFrequently:true});
+ const box=stage.getBoundingClientRect();
+ try{
+  g.drawImage(img,0,0,160,120);
+  for(const b of $$('.sign',stage)){
+   const q=b.getBoundingClientRect();
+   const x0=Math.floor((q.left-box.left-left)/dw*160),x1=Math.ceil((q.right-box.left-left)/dw*160);
+   const y0=Math.floor((q.top-box.top-top)/dh*120),y1=Math.ceil((q.bottom-box.top-top)/dh*120);
+   let pale=false;
+   if(x0>=0&&y0>=0&&x1<=160&&y1<=120){
+    const d=g.getImageData(x0,y0,x1-x0,y1-y0).data;let sum=0;
+    for(let i=0;i<d.length;i+=4)sum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+    pale=sum/(d.length/4)>175;
+   }
+   b.classList.toggle('on-light',pale);
+  }
+ }catch(e){} /* opened straight from disk, the browser blocks reading pixels: keep light lettering */
 }
 window.addEventListener('resize',placeSpots);
 $('#dlg-lb').addEventListener('close',()=>{ state.photo=state.lb; state.note=null; if(state.view==='tour') renderStage(); });
