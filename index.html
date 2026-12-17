@@ -337,6 +337,7 @@ dialog.lb{max-width:min(980px,calc(100% - 24px))}
 .routes button:hover,.routes button:focus-visible{outline:2px solid currentColor}
 .routes svg{width:17px;height:17px}
 @media(max-width:600px){.routes button{padding:6px;font-size:12px}#stage .spot .lbl{max-width:82px;font-size:12px}#stage .spot.d-upright.b .lbl{top:auto;bottom:28px}}
+#stage .spot.above .lbl{top:auto;bottom:28px}
 </style>
 
 </head>
@@ -764,7 +765,7 @@ const STOPS = [
           {
             "k": "nav",
             "x": 85,
-            "y": 46,
+            "y": 49,
             "dir": "upright",
             "label": "Library",
             "to": "tour-library"
@@ -948,7 +949,7 @@ const STOPS = [
           {
             "k": "nav",
             "x": 44,
-            "y": 74,
+            "y": 77,
             "dir": "up",
             "label": "Table detail",
             "to": "tour-pool-3"
@@ -974,7 +975,7 @@ const STOPS = [
           {
             "k": "nav",
             "x": 43,
-            "y": 56,
+            "y": 54,
             "dir": "up",
             "label": "Smash Alcove",
             "to": "tour-tv"
@@ -1765,7 +1766,7 @@ function placeSpots(){
  const pin=STOPS[state.stop].photos[state.photo].hot[+b.dataset.i];
  const x=Math.max(46,Math.min(w-46,w/2+(pin.x-50)*dw/100));
  const y=h/2+(pin.y-50)*dh/100;
- b.style.left=x+'px';b.style.top=y+'px';b.className='spot nav d-'+pin.dir+' b';
+ b.style.left=x+'px';b.style.top=y+'px';b.className='spot nav d-'+pin.dir+' b'+(pin.to==='tour-tv'&&STOPS[state.stop].id==='pool'?' above':'');
  }
  };
  stage.style.setProperty('--photo','url("'+img.getAttribute('src')+'")');
